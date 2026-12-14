@@ -23,7 +23,9 @@
 // Useful for debugging Windows specific bootstrapping code before the logging system is initialized.
 // This output can be viewed by attaching a Microsoft debugger or by using the DebugView program.
 #define MS_LOG_DEBUG(message, ...)                                                                                     \
-  OutputDebugStringA((deskflow::string::sprintf((s_binaryName + ": " + message + "\n").c_str(), __VA_ARGS__)).c_str())
+  OutputDebugStringA(                                                                                                  \
+      (deskflow::string::sprintf((s_binaryName + ": " + message + "\n").c_str() __VA_OPT__(, ) __VA_ARGS__)).c_str()   \
+  )
 
 //
 // Free functions
@@ -445,6 +447,11 @@ HMODULE ArchMiscWindows::findLoadedModule(std::array<const char *, 2> moduleName
 // requirements for the current Qt version we support.
 void ArchMiscWindows::guardRuntimeVersion() // NOSONAR - `noreturn` is not available
 {
+#ifndef _MSC_VER
+  // MinGW builds use the GCC runtime, so the MSVC runtime guard does not apply.
+  return;
+#endif
+
   auto hModule = findLoadedModule({"vcruntime140.dll", "vcruntime140d.dll"});
   if (hModule == nullptr) {
     errorMessageBox("Failed to find MSVC runtime DLL.");

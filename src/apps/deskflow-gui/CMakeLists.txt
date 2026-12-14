@@ -57,7 +57,9 @@ install(
 )
 
 if(WIN32)
-  set_target_properties(${target} PROPERTIES LINK_FLAGS "/NODEFAULTLIB:LIBCMT")
+  if(MSVC)
+    set_target_properties(${target} PROPERTIES LINK_FLAGS "/NODEFAULTLIB:LIBCMT")
+  endif()
 
   install(RUNTIME_DEPENDENCY_SET guiDeps
     ${WIN32_RUNTIME_DEPENDENCY_SET_ARGS}

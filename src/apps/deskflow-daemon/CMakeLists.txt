@@ -21,14 +21,7 @@ if(WIN32)
 
   target_link_libraries(
     ${target}
-    arch
-    base
-    io
-    mt
-    net
-    platform
-    app
-    common
+    $<LINK_GROUP:RESCAN,arch,base,client,io,mt,net,platform,app,common>
     ${libs}
     Qt6::Core)
 

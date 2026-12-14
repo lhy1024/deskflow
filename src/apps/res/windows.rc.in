@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // Generic Template for rc files in deskflow
 #include <windows.h>
-#include <verrsrc.h>
+#include <winver.h>
 
 
 @EXE_ICON@

@@ -47,6 +47,7 @@
 #include "platform/OSXComputer.h"
 #endif
 
+#include <filesystem>
 #include <fstream>
 
 using namespace deskflow::server;
@@ -115,7 +116,7 @@ bool ServerApp::loadConfig(const QString &filename)
     // load configuration
     LOG_DEBUG("opening configuration \"%s\"", path.c_str());
 #if defined(Q_OS_WIN)
-    std::ifstream configStream(filename.toStdWString());
+    std::ifstream configStream(std::filesystem::path(filename.toStdWString()));
 #else
     std::ifstream configStream(path);
 #endif
@@ -393,7 +394,14 @@ deskflow::Computer *ServerApp::createComputer()
 {
 #if defined(Q_OS_WIN)
   return new deskflow::Computer(
-      new MSWindowsComputer(true, Settings::value(Settings::Core::UseHooks).toBool(), getEvents()), getEvents()
+      new MSWindowsComputer(
+          true,
+          Settings::value(Settings::Core::UseHooks).toBool(),
+          getEvents(),
+          false,
+          Settings::value(Settings::Server::UsePrimaryMonitorBoundary).toBool()
+      ),
+      getEvents()
   );
 #elif defined(Q_OS_MACOS)
   return new deskflow::Computer(new OSXComputer(getEvents(), true), getEvents());

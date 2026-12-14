@@ -27,15 +27,7 @@ endif()
 
 target_link_libraries(
   ${target}
-  arch
-  base
-  client
-  io
-  mt
-  net
-  platform
-  server
-  app
+  $<LINK_GROUP:RESCAN,arch,base,client,io,mt,net,platform,server,app>
   Qt6::Widgets
   ${libs})
 

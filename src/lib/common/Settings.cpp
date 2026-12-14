@@ -351,6 +351,12 @@ QVariant Settings::defaultValue(const QString &key)
     return Settings::ProcessMode::Desktop;
   }
 
+  if (key == Server::PrimaryMonitorEntryStep)
+    return 64;
+
+  if (key == Server::PrimaryMonitorSwitchZone)
+    return 4;
+
   if (key == Daemon::LogFile)
     return QStringLiteral("%1/%2-daemon.log").arg(Settings::settingsPath(), kAppId);
 

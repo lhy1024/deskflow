@@ -151,6 +151,11 @@ if (MSVC)
   else()
     message(FATAL_ERROR "Failed to parse MSVC compiler version: ${CMAKE_CXX_COMPILER_VERSION}")
   endif()
+elseif (WIN32)
+  # MinGW builds do not load the MSVC runtime, but Constants.h expects these
+  # values on every Windows build.
+  set(REQUIRED_MSVC_RUNTIME_MAJOR 14)
+  set(REQUIRED_MSVC_RUNTIME_MINOR 0)
 endif()
 
 # Control debug item visibility
