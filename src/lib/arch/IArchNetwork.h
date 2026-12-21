@@ -1,5 +1,6 @@
 /*
  * Deskflow -- mouse and keyboard sharing utility
+ * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -218,6 +219,17 @@ public:
   socket without going through writeSocket(), e.g. OpenSSL's SSL_write().
   */
   virtual void resetPollWriteOnSocket(ArchSocket)
+  {
+  }
+
+  //! Force the next poll to report the socket readable
+  /*!
+  Tells pollSocket() to report the socket as readable once, even if the
+  platform does not signal readability again until the receive buffer is
+  fully drained.  Needed by callers that stop reading early to apply
+  backpressure.
+  */
+  virtual void resetPollReadOnSocket(ArchSocket)
   {
   }
 

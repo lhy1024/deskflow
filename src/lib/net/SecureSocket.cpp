@@ -1,5 +1,6 @@
 /*
  * Deskflow -- mouse and keyboard sharing utility
+ * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2015 - 2016 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -143,6 +144,7 @@ TCPSocket::JobResult SecureSocket::doRead()
       m_inputBuffer.write(buffer, bytesRead);
 
       if (m_inputBuffer.getSize() > s_maxInputBufferSize) {
+        ARCH->resetPollReadOnSocket(getSocket());
         break;
       }
 
